@@ -1,15 +1,15 @@
 import { useState, useEffect } from "react";
-
 function App() {
   const [data, setData] = useState(null);
   const [city, setCity] = useState("Delhi");
 
-  const YOUR_API_KEY = "4ddde58f50d06235362139fd1ddb1489";
+  const YOUR_API_KEY = import.meta.env.VITE_API_KEY;
+  const BASE_URL = import.meta.env.VITE_BASE_URL;
 
   const fetchData = async () => {
     try {
       const res = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${YOUR_API_KEY}&units=metric`
+        `${BASE_URL}?q=${city}&appid=${YOUR_API_KEY}&units=metric`
       );
       const json = await res.json();
       setData(json);
